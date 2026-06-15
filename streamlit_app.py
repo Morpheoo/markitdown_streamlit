@@ -1,6 +1,11 @@
 import os
+import sys
 import tempfile
 from pathlib import Path
+
+LOCAL_MARKITDOWN_SRC = Path(__file__).resolve().parent / "packages" / "markitdown" / "src"
+if LOCAL_MARKITDOWN_SRC.exists():
+    sys.path.insert(0, str(LOCAL_MARKITDOWN_SRC))
 
 import streamlit as st
 from markitdown import MarkItDown
@@ -9,7 +14,7 @@ try:
 except Exception:
     Image = None
 
-ICON_PATH = r"C:\Users\chavi\.gemini\antigravity\scratch\Markitdown\markdown_markdown_logo.ico"
+ICON_PATH = str(Path(__file__).with_name("markdown_markdown_logo.ico"))
 
 st.set_page_config(
     page_title="MarkItDown Web Converter",
